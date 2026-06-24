@@ -1,0 +1,365 @@
+/* Genshin Impact Archive Theme UI Configuration */
+:root {
+  --genshin-gold: #ece5d8;
+  --genshin-dark: #12161d;
+  --panel-bg: #1a222d;
+  --border-gold: #ccbba3;
+  --text-light: #f4f1ea;
+  --text-dim: #9a9fbc;
+  
+  /* Element Colors */
+  --pyro: #ff6043;
+  --hydro: #1ca7ff;
+  --anemo: #35f2be;
+  --electro: #e180ff;
+
+  /* Rarity Colors */
+  --five-star: #f19e38;
+  --four-star: #ab7bc6;
+}
+
+/* Base Matrix Reset */
+html, 
+body, 
+#root, 
+div#root {
+  background-color: var(--genshin-dark) !important;
+  color: var(--text-light) !important;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box;
+  min-height: 100vh;
+}
+
+.game-app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.game-header {
+  text-align: center;
+  border-bottom: 1px solid var(--border-gold);
+  padding-bottom: 25px;
+  margin-bottom: 35px;
+}
+
+.game-header h1 {
+  color: var(--genshin-gold) !important;
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 300;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  margin: 8px 0 0 0;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+}
+
+/* Layout Blueprint Matrices */
+.game-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+}
+
+@media (min-width: 768px) {
+  .game-main {
+    grid-template-columns: 3fr 2fr;
+  }
+  .list-section {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Card Panel Containers */
+.game-panel {
+  background-color: var(--panel-bg) !important;
+  border: 1px solid rgba(204, 187, 163, 0.2) !important;
+  border-radius: 4px;
+  padding: 25px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3) !important;
+}
+
+.game-panel h2 {
+  color: var(--genshin-gold) !important;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border-left: 3px solid var(--border-gold);
+  padding-left: 10px;
+}
+
+/* Input Fields and Controls */
+.input-block {
+  margin-bottom: 20px;
+}
+
+.input-block label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.game-input, .game-select {
+  width: 100% !important;
+  padding: 12px !important;
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  border: 1px solid rgba(204, 187, 163, 0.3) !important;
+  color: var(--text-light) !important;
+  font-size: 0.95rem !important;
+  border-radius: 4px;
+  box-sizing: border-box !important;
+}
+
+.game-input:focus, .game-select:focus {
+  outline: none !important;
+  border-color: var(--border-gold) !important;
+}
+
+/* Interface Alerts */
+.gacha-notice {
+  background-color: rgba(236, 229, 216, 0.05) !important;
+  border-left: 2px solid var(--border-gold) !important;
+  padding: 12px;
+  margin-bottom: 20px;
+}
+
+.gacha-notice p {
+  color: var(--genshin-gold) !important;
+  font-size: 0.75rem !important;
+  margin: 0 !important;
+  line-height: 1.4;
+}
+
+/* Action Buttons */
+.game-btn {
+  width: 100% !important;
+  padding: 14px !important;
+  font-weight: 600 !important;
+  font-size: 0.9rem !important;
+  cursor: pointer !important;
+  border-radius: 4px;
+  box-sizing: border-box !important;
+  transition: all 0.2s ease !important;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.game-btn.accept {
+  background-color: var(--border-gold) !important;
+  color: var(--genshin-dark) !important;
+  border: none !important;
+}
+
+.game-btn.accept:hover {
+  background-color: var(--genshin-gold) !important;
+  transform: translateY(-1px);
+}
+
+.game-btn.cancel {
+  background: transparent !important;
+  border: 1px solid var(--text-dim) !important;
+  color: var(--text-dim) !important;
+  margin-top: 10px !important;
+}
+
+.game-btn.cancel:hover {
+  border-color: var(--text-light) !important;
+  color: var(--text-light) !important;
+}
+
+.game-btn.accept.disabled-lock {
+  background-color: #2c3139 !important;
+  color: #525966 !important;
+  cursor: not-allowed !important;
+}
+
+/* Metrics Elements */
+.metric-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  padding: 14px !important;
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  margin-bottom: 14px !important;
+  border-radius: 4px;
+  font-size: 0.85rem !important;
+}
+
+.metric-val {
+  font-size: 1.2rem !important;
+  font-weight: bold !important;
+  color: var(--genshin-gold) !important;
+}
+
+/* Element Pool Cards Matrix */
+.tier-breakdown {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+  margin-top: 20px !important;
+}
+
+.tier-card {
+  background-color: rgba(0, 0, 0, 0.2) !important;
+  border: 1px solid rgba(204, 187, 163, 0.1) !important;
+  border-radius: 4px;
+  padding: 12px !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  font-size: 0.75rem !important;
+}
+
+.tier-card.at-limit {
+  border-color: var(--pyro) !important;
+  background-color: rgba(255, 96, 67, 0.05) !important;
+}
+
+/* Character Record Tables */
+.game-table-wrap {
+  overflow-x: auto !important;
+  width: 100%;
+}
+
+.game-table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-top: 10px;
+}
+
+.game-table th {
+  background-color: rgba(0, 0, 0, 0.3) !important;
+  color: var(--genshin-gold) !important;
+  font-size: 0.8rem !important;
+  padding: 14px 12px !important;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.game-table th:last-child {
+  text-align: right !important;
+}
+
+.game-table td {
+  padding: 16px 12px !important;
+  border-bottom: 1px solid rgba(204, 187, 163, 0.1) !important;
+  font-size: 0.95rem !important;
+}
+
+.level-badge {
+  padding: 4px 8px !important;
+  font-size: 0.8rem !important;
+  font-weight: bold !important;
+  border-radius: 4px;
+  background-color: #232a35;
+  color: #e9e5dc;
+}
+
+/* Dynamic Vision and Rarity Tags */
+.vision-badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+.vision-badge.pyro { background-color: rgba(255,96,67,0.15); color: var(--pyro); }
+.vision-badge.hydro { background-color: rgba(28,167,255,0.15); color: var(--hydro); }
+.vision-badge.anemo { background-color: rgba(53,242,190,0.15); color: var(--anemo); }
+.vision-badge.electro { background-color: rgba(225,128,255,0.15); color: var(--electro); }
+
+.stars-badge {
+  font-size: 0.85rem;
+  font-weight: bold;
+}
+.stars-badge.five-star { color: var(--five-star); }
+.stars-badge.four-star { color: var(--four-star); }
+
+.row-action-btn {
+  background: transparent !important;
+  font-size: 0.8rem !important;
+  padding: 6px 10px !important;
+  cursor: pointer !important;
+  margin-left: 8px !important;
+  border: 1px solid rgba(204, 187, 163, 0.2) !important;
+  color: var(--text-light) !important;
+  border-radius: 4px;
+}
+
+.row-action-btn:hover {
+  background-color: rgba(204, 187, 163, 0.1) !important;
+  border-color: var(--border-gold) !important;
+}
+
+.row-action-btn.delete:hover {
+  background-color: rgba(255, 96, 67, 0.1) !important;
+  border-color: var(--pyro) !important;
+  color: var(--pyro) !important;
+}
+
+.terminal-empty-msg {
+  color: var(--text-dim) !important;
+  font-size: 0.9rem !important;
+  padding: 30px !important;
+  text-align: center !important;
+}
+
+/* Authentication Framework elements */
+.auth-wrapper {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  min-height: 100vh !important;
+  padding: 20px;
+}
+
+.auth-panel {
+  width: 100% !important;
+  max-width: 420px !important;
+}
+
+.auth-toggle-zone {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+.toggle-auth-btn {
+  background: transparent !important;
+  border: none !important;
+  color: var(--genshin-gold) !important;
+  font-weight: bold;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.user-badge-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  margin-bottom: 15px;
+}
+
+.logout-btn {
+  background: transparent !important;
+  border: none !important;
+  color: var(--pyro) !important;
+  cursor: pointer;
+}
